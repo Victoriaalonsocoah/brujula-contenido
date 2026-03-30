@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brújula de Contenido — Victoria Alonso</title>
+<meta name="description" content="Tu matriz personalizada + prompt listo para crear tu plan de contenidos de 30 días con IA, alineado a tu Diseño Humano y propuesta de valor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #1E2D40;
+  --slate: #3A5068;
+  --steel: #6B8FAB;
+  --sky:   #C4D8E8;
+  --cream: #F5EFEB;
+  --bone:  #EDE8E2;
+  --white: #FAFAF8;
+  --gold:  #C4A882;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Jost', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--navy);font-family:var(--sans);font-weight:300;min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* HEADER */
+.header{background:var(--navy);position:relative;overflow:hidden;}
+.hring{position:absolute;border-radius:50%;border:1px solid rgba(196,168,130,0.1);pointer-events:none;}
+.hline{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(196,168,130,0.35) 0%,transparent 70%);}
+.header-inner{max-width:860px;margin:0 auto;padding:56px 44px 48px;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;}
+.eyebrow{font-size:9px;letter-spacing:0.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);opacity:.5;}
+h1{font-family:var(--serif);font-size:clamp(44px,7vw,72px);font-weight:300;color:var(--white);line-height:.95;}
+h1 em{font-style:italic;color:var(--sky);display:block;}
+.header-sub{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1.7vw,16px);color:rgba(196,216,232,.45);margin-top:18px;line-height:1.65;max-width:440px;}
+.compass-svg{opacity:.15;flex-shrink:0;}
+.compass-svg svg{width:100px;height:100px;}
+
+/* MATRIX BAR */
+.mbar{background:var(--navy);border-top:1px solid rgba(196,168,130,0.12);padding:14px 44px;}
+.mbar-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.mbar-label{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:rgba(196,216,232,.3);}
+.pills{display:flex;gap:7px;flex-wrap:wrap;}
+.pill{display:flex;align-items:center;gap:7px;padding:4px 12px;border:1px solid;font-size:8px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;}
+.p-edu{border-color:rgba(107,143,171,.35);color:var(--steel);}
+.p-ins{border-color:rgba(196,168,130,.35);color:var(--gold);}
+.p-sell{border-color:rgba(196,216,232,.25);color:var(--sky);}
+.pdot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* MAIN */
+.main{max-width:860px;margin:0 auto;padding:48px 44px 80px;}
+.intro{margin-bottom:36px;padding-bottom:26px;border-bottom:1px solid rgba(58,80,104,.12);}
+.intro p{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--slate);line-height:1.7;max-width:520px;}
+
+/* STEPS */
+.step{margin-bottom:2px;border:1px solid rgba(58,80,104,.14);background:var(--white);overflow:hidden;transition:border-color .2s;}
+.step:hover{border-color:rgba(196,168,130,.28);}
+.step.open{border-color:rgba(196,168,130,.35);}
+.step-hd{display:flex;align-items:center;gap:18px;padding:18px 24px;cursor:pointer;user-select:none;background:var(--white);transition:background .15s;}
+.step.open .step-hd,.step-hd:hover{background:var(--cream);}
+.step.open .step-hd{border-bottom:1px solid rgba(58,80,104,.09);}
+.snum{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--gold);width:20px;flex-shrink:0;}
+.stitle{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--navy);flex:1;}
+.schev{font-size:9px;color:var(--steel);opacity:.5;transition:transform .22s;}
+.step.open .schev{transform:rotate(180deg);}
+.step-body{display:none;padding:22px 24px 26px;grid-template-columns:1fr 1fr;gap:12px 16px;}
+.step.open .step-body{display:grid;}
+.c1{grid-template-columns:1fr;}
+
+/* HD BLOCK */
+.hd-blk{grid-column:1/-1;background:var(--navy);padding:20px 22px;}
+.hd-lbl{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.hd-lbl::after{content:'';flex:1;height:1px;background:rgba(196,168,130,.18);}
+.hd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 13px;}
+.hd-blk label{color:rgba(196,216,232,.45);}
+.hd-blk input,.hd-blk select,.hd-blk textarea{background:rgba(255,255,255,.06);border-color:rgba(196,168,130,.18);color:var(--white);}
+.hd-blk input::placeholder,.hd-blk textarea::placeholder{color:rgba(196,216,232,.18);}
+.hd-blk input:focus,.hd-blk select:focus,.hd-blk textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,168,130,.08);background:rgba(255,255,255,.08);}
+.hd-blk select option{background:var(--navy);color:var(--white);}
+
+/* FIELDS */
+.field{display:flex;flex-direction:column;gap:5px;}
+.field.s2{grid-column:span 2;}
+.field.full{grid-column:1/-1;}
+label{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--steel);}
+input,select,textarea{background:var(--cream);border:1px solid rgba(58,80,104,.16);border-radius:1px;padding:9px 12px;font-family:var(--sans);font-size:13px;font-weight:300;color:var(--navy);outline:none;width:100%;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,168,130,.1);background:var(--white);}
+textarea{resize:vertical;min-height:68px;line-height:1.6;}
+input::placeholder,textarea::placeholder{color:rgba(58,80,104,.28);}
+select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B8FAB' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+
+/* CHECKS */
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.chk{display:flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid rgba(58,80,104,.14);cursor:pointer;background:var(--cream);transition:border-color .15s,background .15s;font-size:11px;font-weight:300;color:var(--slate);user-select:none;}
+.chk:hover{border-color:var(--gold);background:var(--white);}
+.chk.on{border-color:var(--gold);background:var(--white);color:var(--navy);}
+.chk-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(58,80,104,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.chk.on .chk-dot{background:var(--navy);border-color:var(--navy);}
+.chk.on .chk-dot::after{content:'';width:4px;height:4px;background:var(--gold);border-radius:50%;}
+
+/* DIVIDER */
+.divider{margin:36px 0;display:flex;align-items:center;gap:16px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(58,80,104,.1);}
+.divider span{font-family:var(--serif);font-style:italic;font-size:11px;color:rgba(107,143,171,.4);white-space:nowrap;}
+
+/* BTN */
+.btn-wrap{margin-top:36px;display:flex;justify-content:center;}
+.btn-gen{position:relative;overflow:hidden;background:var(--navy);color:var(--white);border:none;padding:16px 52px;font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.42em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:color .3s;}
+.btn-gen::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.btn-gen:hover::before{transform:scaleX(1);}
+.btn-gen:hover,.btn-gen:hover .bicon{color:var(--navy);}
+.btn-gen>*{position:relative;z-index:1;}
+.bicon{color:var(--gold);font-size:12px;transition:color .3s;}
+
+/* RESULTADO */
+.result{display:none;margin-top:48px;}
+.result.show{display:block;}
+.result-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(58,80,104,.12);gap:12px;flex-wrap:wrap;}
+.result-ey{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:flex;align-items:center;gap:10px;}
+.result-ey::before{content:'';width:18px;height:1px;background:var(--gold);opacity:.5;}
+.result-title{font-family:var(--serif);font-style:italic;font-size:24px;font-weight:300;color:var(--navy);}
+.btn-copy{background:transparent;border:1px solid rgba(58,80,104,.16);padding:7px 18px;font-family:var(--sans);font-size:9px;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;color:var(--steel);transition:all .15s;}
+.btn-copy:hover{border-color:var(--gold);color:var(--navy);}
+.btn-copy.ok{border-color:var(--steel);color:var(--steel);}
+
+.prompt-out{background:var(--navy);padding:32px 38px;font-family:var(--serif);font-size:14px;font-weight:300;line-height:1.9;color:var(--sky);white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow-y:auto;}
+.prompt-out::-webkit-scrollbar{width:3px;}
+.prompt-out::-webkit-scrollbar-thumb{background:rgba(196,168,130,.3);}
+
+/* STEPS NEXT */
+.next-steps{margin-top:16px;background:var(--white);border:1px solid rgba(58,80,104,.1);padding:0;}
+.ns-item{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(58,80,104,.08);}
+.ns-item:last-child{border-bottom:none;}
+.ns-n{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold);flex-shrink:0;width:20px;line-height:1.2;}
+.ns-text{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;padding-top:2px;}
+.ns-text strong{font-weight:400;color:var(--navy);}
+
+/* FOOTER */
+.footer{margin-top:64px;padding-top:20px;border-top:1px solid rgba(58,80,104,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.f-name{font-family:var(--serif);font-style:italic;font-size:14px;color:rgba(58,80,104,.4);}
+.f-method{font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:rgba(107,143,171,.3);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .header-inner{padding:40px 22px 36px;flex-direction:column;}
+  .compass-svg{display:none;}
+  .mbar{padding:12px 22px;}
+  .main{padding:32px 18px 64px;}
+  .step-body{grid-template-columns:1fr!important;}
+  .field.s2{grid-column:1;}
+  .hd-grid{grid-template-columns:1fr 1fr;}
+  .prompt-out{padding:22px 18px;}
+  .result-hdr{flex-direction:column;align-items:flex-start;}
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.step{animation:fadeUp .3s ease both;}
+.step:nth-child(1){animation-delay:.04s}.step:nth-child(2){animation-delay:.08s}
+.step:nth-child(3){animation-delay:.12s}.step:nth-child(4){animation-delay:.16s}
+.step:nth-child(5){animation-delay:.20s}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="hring" style="width:400px;height:400px;right:-90px;top:-90px;"></div>
+  <div class="hring" style="width:240px;height:240px;right:-40px;top:-40px;"></div>
+  <div class="hring" style="width:120px;height:120px;right:10px;top:10px;"></div>
+  <div class="hline"></div>
+  <div class="header-inner">
+    <div>
+      <p class="eyebrow">Matriz de Posicionamiento y Visibilidad</p>
+      <h1>Brújula de<br><em>Contenido</em></h1>
+      <p class="header-sub">Tu matriz personalizada + prompt listo para crear tu plan de 30 días con IA, alineado a tu Diseño Humano y propuesta de valor.</p>
+    </div>
+    <div class="compass-svg">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" stroke="#C4A882" stroke-width=".75"/>
+        <circle cx="50" cy="50" r="36" stroke="#C4A882" stroke-width=".5"/>
+        <circle cx="50" cy="50" r="22" stroke="#C4A882" stroke-width=".5"/>
+        <line x1="50" y1="2" x2="50" y2="14" stroke="#C4A882" stroke-width=".75"/>
+        <line x1="50" y1="86" x2="50" y2="98" stroke="#C4A882" stroke-width=".75"/>
+        <line x1="2" y1="50" x2="14" y2="50" stroke="#C4A882" stroke-width=".75"/>
+        <line x1="86" y1="50" x2="98" y2="50" stroke="#C4A882" stroke-width=".75"/>
+        <polygon points="50,18 53,44 50,52 47,44" fill="#C4A882"/>
+        <polygon points="50,82 53,56 50,48 47,56" fill="rgba(196,168,130,0.2)"/>
+        <polygon points="82,50 56,46.5 48,50 56,53.5" fill="rgba(196,216,232,0.35)"/>
+        <polygon points="18,50 44,46.5 52,50 44,53.5" fill="rgba(196,216,232,0.12)"/>
+        <circle cx="50" cy="50" r="4.5" fill="#C4A882"/>
+        <circle cx="50" cy="50" r="2" fill="#1E2D40"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="mbar">
+  <div class="mbar-inner">
+    <span class="mbar-label">Distribución</span>
+    <div class="pills">
+      <div class="pill p-edu"><span class="pdot"></span>Educar 40%</div>
+      <div class="pill p-ins"><span class="pdot"></span>Inspirar 30%</div>
+      <div class="pill p-sell"><span class="pdot"></span>Vender 30%</div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="intro">
+    <p>Completá los datos de tu marca y tu Diseño Humano. Te generamos el prompt listo para pegar en Claude y crear tu plan de 30 días.</p>
+  </div>
+
+  <!-- DH -->
+  <div class="step open" id="s-hd">
+    <div class="step-hd" onclick="tog('s-hd')">
+      <span class="snum">✦</span>
+      <span class="stitle">Tu Diseño Humano — El diferencial de tu Brújula</span>
+      <span class="schev">▾</span>
+    </div>
+    <div class="step-body c1">
+      <div class="hd-blk">
+        <div class="hd-lbl">Datos de Diseño Humano</div>
+        <div class="hd-grid">
+          <div class="field">
+            <label>Tipo</label>
+            <select id="hd-tipo">
+              <option value="">Seleccionar</option>
+              <option>Generadora</option>
+              <option>Generador Manifestante</option>
+              <option>Manifestadora</option>
+              <option>Proyector</option>
+              <option>Reflector</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Estrategia</label>
+            <select id="hd-est">
+              <option value="">Seleccionar</option>
+              <option>Esperar para responder (Generadora)</option>
+              <option>Informar antes de actuar (Manifestadora)</option>
+              <option>Informar y esperar para responder (Gen. Manifestante)</option>
+              <option>Esperar la invitación (Proyector)</option>
+              <option>Esperar el ciclo lunar (Reflector)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Autoridad interna</label>
+            <select id="hd-aut">
+              <option value="">Seleccionar</option>
+              <option>Sacral</option>
+              <option>Emocional / Solar Plexus</option>
+              <option>Esplénica</option>
+              <option>Ego / Corazón</option>
+              <option>G / Identidad</option>
+              <option>Mental / Ambiental</option>
+              <option>Lunar</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Perfil</label>
+            <select id="hd-perfil">
+              <option value="">Seleccionar</option>
+              <option>1/3 Investigador / Mártir</option>
+              <option>1/4 Investigador / Oportunista</option>
+              <option>2/4 Ermitaño / Oportunista</option>
+              <option>2/5 Ermitaño / Hereje</option>
+              <option>3/5 Mártir / Hereje</option>
+              <option>3/6 Mártir / Modelo a Seguir</option>
+              <option>4/6 Oportunista / Modelo a Seguir</option>
+              <option>4/1 Oportunista / Investigador</option>
+              <option>5/1 Hereje / Investigador</option>
+              <option>5/2 Hereje / Ermitaño</option>
+              <option>6/2 Modelo a Seguir / Ermitaño</option>
+              <option>6/3 Modelo a Seguir / Mártir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Centros definidos</label>
+            <input id="hd-centros" type="text" placeholder="Ej: Sacral, Garganta, G...">
+          </div>
+          <div class="field">
+            <label>Sombra / No-Self</label>
+            <input id="hd-shadow" type="text" placeholder="Ej: Frustración, Amargura...">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>Tu superpoder según tu DH</label>
+            <textarea id="hd-super" placeholder="¿Qué don único te da tu diseño? ¿Cómo se manifiesta en tu marca?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <div class="step open" id="s-neg">
+    <div class="step-hd" onclick="tog('s-neg')">
+      <span class="snum">01</span>
+      <span class="stitle">Sobre tu Negocio</span>
+      <span class="schev">▾</span>
+    </div>
+    <div class="step-body">
+      <div class="field"><label>Rubro</label><input id="neg-rubro" type="text" placeholder="Ej: Coaching, Diseño Humano, Marketing..."></div>
+      <div class="field"><label>Qué hacés específicamente</label><input id="neg-que" type="text" placeholder="Ej: Acompaño a mujeres emprendedoras a..."></div>
+      <div class="field s2"><label>Tu diferencial o enfoque único</label><textarea id="neg-dif" placeholder="¿Qué te hace diferente? ¿Qué combinación única tenés?"></textarea></div>
+      <div class="field">
+        <label>Nivel de experiencia</label>
+        <select id="neg-nivel">
+          <option value="">Seleccionar</option>
+          <option>Principiante (0–1 años)</option>
+          <option>Intermedio (1–3 años)</option>
+          <option>Experto (3+ años)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Voz / estilo de comunicación</label>
+        <select id="neg-voz">
+          <option value="">Seleccionar</option>
+          <option>Cálido y cercano</option>
+          <option>Directo y sin filtros</option>
+          <option>Inspiracional y poético</option>
+          <option>Profesional y estructurado</option>
+          <option>Humor y liviandad</option>
+          <option>Profundo y reflexivo</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="step open" id="s-cli">
+    <div class="step-hd" onclick="tog('s-cli')">
+      <span class="snum">02</span>
+      <span class="stitle">Tu Cliente Ideal</span>
+      <span class="schev">▾</span>
+    </div>
+    <div class="step-body">
+      <div class="field"><label>A qué se dedica</label><input id="cli-ded" type="text" placeholder="Ej: Emprendedora, coach, diseñadora..."></div>
+      <div class="field"><label>En qué etapa está</label><input id="cli-eta" type="text" placeholder="Ej: Iniciando, escalando, en transición..."></div>
+      <div class="field"><label>Principal dolor</label><textarea id="cli-dolor" placeholder="¿Qué le duele hoy? ¿Qué le quita el sueño?"></textarea></div>
+      <div class="field"><label>Principal deseo</label><textarea id="cli-deseo" placeholder="¿A dónde quiere llegar?"></textarea></div>
+      <div class="field"><label>Qué la frena hoy</label><input id="cli-frena" type="text" placeholder="Ej: Miedo, tiempo, dinero, creencias..."></div>
+      <div class="field"><label>Objeción antes de comprar</label><input id="cli-obj" type="text" placeholder="Ej: ¿Y si invierto y sigo igual?"></div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="step open" id="s-of">
+    <div class="step-hd" onclick="tog('s-of')">
+      <span class="snum">03</span>
+      <span class="stitle">Tu Oferta</span>
+      <span class="schev">▾</span>
+    </div>
+    <div class="step-body">
+      <div class="field"><label>Qué querés vender</label><input id="of-que" type="text" placeholder="Ej: Mentoría 1:1, curso, programa grupal..."></div>
+      <div class="field">
+        <label>Ticket aproximado</label>
+        <select id="of-tick">
+          <option value="">Seleccionar</option>
+          <option>Low ticket (hasta $100 USD)</option>
+          <option>Mid ticket ($100–$500 USD)</option>
+          <option>High ticket (+$500 USD)</option>
+        </select>
+      </div>
+      <div class="field s2"><label>Transformación concreta que prometés</label><textarea id="of-trans" placeholder="De [dónde están] a [dónde llegan] en [cuánto tiempo]"></textarea></div>
+      <div class="field"><label>Tiempo de resultados</label><input id="of-tiempo" type="text" placeholder="Ej: 3 meses, 90 días..."></div>
+      <div class="field"><label>Qué hace única tu oferta</label><input id="of-uni" type="text" placeholder="¿Qué no encontran en otro lado?"></div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="step open" id="s-plt">
+    <div class="step-hd" onclick="tog('s-plt')">
+      <span class="snum">04</span>
+      <span class="stitle">Objetivo y Plataforma</span>
+      <span class="schev">▾</span>
+    </div>
+    <div class="step-body">
+      <div class="field">
+        <label>Objetivo principal</label>
+        <select id="plt-obj">
+          <option value="">Seleccionar</option>
+          <option>Generar comunidad y engagement</option>
+          <option>Captación de leads</option>
+          <option>Ventas directas</option>
+          <option>Todo lo anterior en balance</option>
+        </select>
+      </div>
+      <div class="field"><label>Mes del plan</label><input id="plt-mes" type="text" placeholder="Ej: Mayo 2025..."></div>
+      <div class="field full">
+        <label style="margin-bottom:6px;display:block;">Redes donde vas a publicar</label>
+        <div class="checks">
+          <div class="chk" data-v="Instagram" onclick="chkToggle(this)"><div class="chk-dot"></div>Instagram</div>
+          <div class="chk" data-v="Facebook" onclick="chkToggle(this)"><div class="chk-dot"></div>Facebook</div>
+          <div class="chk" data-v="LinkedIn" onclick="chkToggle(this)"><div class="chk-dot"></div>LinkedIn</div>
+          <div class="chk" data-v="TikTok" onclick="chkToggle(this)"><div class="chk-dot"></div>TikTok</div>
+          <div class="chk" data-v="YouTube Shorts" onclick="chkToggle(this)"><div class="chk-dot"></div>YouTube Shorts</div>
+          <div class="chk" data-v="X/Twitter" onclick="chkToggle(this)"><div class="chk-dot"></div>X/Twitter</div>
+        </div>
+      </div>
+      <div class="field full">
+        <label style="margin-bottom:6px;display:block;">Formatos que priorizás</label>
+        <div class="checks">
+          <div class="chk" data-v="Reels/Videos" onclick="chkToggle(this)"><div class="chk-dot"></div>Reels/Videos</div>
+          <div class="chk" data-v="Carrusel" onclick="chkToggle(this)"><div class="chk-dot"></div>Carrusel</div>
+          <div class="chk" data-v="Historias" onclick="chkToggle(this)"><div class="chk-dot"></div>Historias</div>
+          <div class="chk" data-v="Post estático" onclick="chkToggle(this)"><div class="chk-dot"></div>Post estático</div>
+          <div class="chk" data-v="Lives" onclick="chkToggle(this)"><div class="chk-dot"></div>Lives</div>
+          <div class="chk" data-v="Texto/Hilo" onclick="chkToggle(this)"><div class="chk-dot"></div>Texto/Hilo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="btn-gen" onclick="generar()">
+      <span class="bicon">✦</span>
+      <span>Generar mi prompt de 30 días</span>
+    </button>
+  </div>
+
+  <div class="divider"><span>Método REEM · Victoria Alonso</span></div>
+
+  <div class="result" id="result">
+    <div class="result-hdr">
+      <div>
+        <p class="result-ey">Prompt generado</p>
+        <h2 class="result-title">Tu prompt listo para Claude</h2>
+      </div>
+      <button class="btn-copy" id="btn-copy" onclick="copiar()">⎘ Copiar todo</button>
+    </div>
+    <div class="prompt-out" id="prompt-out"></div>
+    <div class="next-steps">
+      <div class="ns-item">
+        <div class="ns-n">1</div>
+        <div class="ns-text">Copiá el prompt con el botón de arriba</div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-n">2</div>
+        <div class="ns-text">Abrí un <strong>chat nuevo en Claude.ai</strong></div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-n">3</div>
+        <div class="ns-text">Pegá y enviá — Claude te genera el <strong>plan completo de 30 días</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="f-name">Victoria Alonso</span>
+    <span class="f-method">Método REEM · Reconectarte · Ordenarte · Liderarte</span>
+  </div>
+</main>
+
+<script>
+function g(id){return(document.getElementById(id)||{}).value||'';}
+function chkToggle(el){el.classList.toggle('on');}
+function getChecked(sel){return[...document.querySelectorAll(sel+' .chk.on')].map(e=>e.dataset.v);}
+
+function tog(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function generar(){
+  const hdTipo=g('hd-tipo'),hdEst=g('hd-est'),hdAut=g('hd-aut'),
+        hdPerfil=g('hd-perfil'),hdCentros=g('hd-centros'),
+        hdShadow=g('hd-shadow'),hdSuper=g('hd-super');
+  const redes=getChecked('#s-plt .checks:nth-of-type(1)');
+  const formatos=getChecked('#s-plt .checks:nth-of-type(2)');
+
+  const redesEl=[...document.querySelectorAll('.checks')][0];
+  const formatosEl=[...document.querySelectorAll('.checks')][1];
+  const redesVals=[...redesEl.querySelectorAll('.chk.on')].map(e=>e.dataset.v);
+  const formatosVals=[...formatosEl.querySelectorAll('.chk.on')].map(e=>e.dataset.v);
+
+  const hdBlock=(hdTipo||hdEst||hdAut||hdPerfil)?`
+🧬 DISEÑO HUMANO DE LA CREADORA:
+• Tipo: ${hdTipo||'—'} · Estrategia: ${hdEst||'—'}
+• Autoridad: ${hdAut||'—'} · Perfil: ${hdPerfil||'—'}
+• Centros definidos: ${hdCentros||'—'}
+• Sombra/No-Self: ${hdShadow||'—'}
+${hdSuper?'• Superpoder: '+hdSuper:''}
+
+Aplicá este diseño en el tono, cadencia y narrativa de cada contenido.
+`:'';
+
+  const prompt=`Actuá como estratega de marca personal y marketing digital con expertise en Diseño Humano aplicado a contenido.
+
+Creá un calendario de contenidos para 30 días basado en la Matriz de Posicionamiento y Visibilidad:
+• 40% EDUCAR (12 contenidos)
+• 30% INSPIRAR (9 contenidos)
+• 30% VENDER (9 contenidos)
+${hdBlock}
+📌 CONTEXTO DE MARCA:
+
+1️⃣ NEGOCIO
+• Rubro: ${g('neg-rubro')||'—'}
+• Qué hace: ${g('neg-que')||'—'}
+• Diferencial: ${g('neg-dif')||'—'}
+• Nivel: ${g('neg-nivel')||'—'}
+• Voz: ${g('neg-voz')||'—'}
+
+2️⃣ CLIENTE IDEAL
+• A qué se dedica: ${g('cli-ded')||'—'}
+• Etapa: ${g('cli-eta')||'—'}
+• Dolor: ${g('cli-dolor')||'—'}
+• Deseo: ${g('cli-deseo')||'—'}
+• La frena: ${g('cli-frena')||'—'}
+• Objeción: ${g('cli-obj')||'—'}
+
+3️⃣ OFERTA
+• Qué vende: ${g('of-que')||'—'}
+• Ticket: ${g('of-tick')||'—'}
+• Transformación: ${g('of-trans')||'—'}
+• Tiempo: ${g('of-tiempo')||'—'}
+• Unicidad: ${g('of-uni')||'—'}
+
+4️⃣ PLATAFORMA
+• Objetivo: ${g('plt-obj')||'—'}
+• Mes: ${g('plt-mes')||'Próximo mes'}
+• Redes: ${redesVals.length?redesVals.join(', '):'—'}
+• Formatos: ${formatosVals.length?formatosVals.join(', '):'—'}
+
+---
+GENERÁ EXACTAMENTE 30 contenidos numerados.
+
+FORMATO PARA CADA UNO:
+
+DÍA [N] — [TIPO: EDUCAR / INSPIRAR / VENDER]
+🪝 HOOK: [Hook específico que detenga el scroll]
+💡 IDEA CENTRAL: [De qué trata en 1–2 oraciones]
+📱 FORMATO: [Formato sugerido]
+🎯 OBJETIVO: [Autoridad / Conexión / Conversión]
+📣 LLAMADO A LA ACCIÓN: [CTA específico y natural]
+${hdTipo?'🧬 VOZ DH: [Cómo este Diseño Humano debe influir en este contenido]':''}
+
+REGLAS:
+1. Voz humana, específica, no genérica
+2. Hooks que detengan el scroll — concretos, no vacíos
+3. Educativo = enseñanza real y aplicable
+4. Inspiracional = conexión emocional con historia/misión
+5. Venta = orgánica, no un anuncio
+6. Atacar el dolor real del cliente ideal
+7. Arco gradual de venta en los 30 días
+8. Voz consistente con: ${g('neg-voz')||'auténtico y propio'}
+
+Al final incluí:
+📊 RESUMEN ESTRATÉGICO:
+- Narrativa del mes (arco de 30 días)
+- Los 3 contenidos más estratégicos y por qué
+- Recomendación de cadencia de publicación`;
+
+  window._prompt=prompt;
+  document.getElementById('prompt-out').textContent=prompt;
+  const r=document.getElementById('result');
+  r.classList.add('show');
+  setTimeout(()=>r.scrollIntoView({behavior:'smooth'}),100);
+}
+
+function copiar(){
+  const text=window._prompt||document.getElementById('prompt-out').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.getElementById('btn-copy');
+    btn.textContent='✓ Copiado';
+    btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='⎘ Copiar todo';btn.classList.remove('ok');},2500);
+  });
+}
+</script>
+</body>
+</html>
